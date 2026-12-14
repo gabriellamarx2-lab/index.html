@@ -1,0 +1,1935 @@
+<!DOCTYPE html>
+<html lang="pt-BR" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Joelho Forte & Bariátrica — App do Pai</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <!-- Lucide Icons -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', 'sans-serif'],
+          },
+          colors: {
+            navy: {
+              950: '#070b14',
+              900: '#0c1322',
+              800: '#131d31',
+              700: '#1b2842',
+            }
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    /* Ajustes finos de rolagem e transições */
+    :root {
+      --bg: #0b0f17;
+      --card: #131a26;
+      --accent: #38bdf8;
+      --accent-2: #22c55e;
+    }
+    body {
+      background-color: var(--bg);
+      color: #f1f5f9;
+      -webkit-tap-highlight-color: transparent;
+    }
+    .custom-scrollbar::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    .custom-scrollbar::-webkit-scrollbar-track {
+      background: #0c1322;
+      border-radius: 999px;
+    }
+    .custom-scrollbar::-webkit-scrollbar-thumb {
+      background: #1e293b;
+      border-radius: 999px;
+    }
+    .custom-scrollbar::-webkit-scrollbar-thumb:hover {
+      background: #334155;
+    }
+    .svg-stage {
+      background: radial-gradient(circle at 50% 35%, rgba(56, 189, 248, 0.12), rgba(11, 15, 23, 0.95));
+    }
+  </style>
+</head>
+<body class="min-h-screen bg-[#0b0f17] text-slate-100 font-sans antialiased selection:bg-cyan-500 selection:text-slate-950">
+            <i data-lucide="shield-check" class="w-6 h-6"></i>
+          </div>
+          <div>
+            <h1 class="text-xl sm:text-2xl font-extrabold tracking-tight text-white">
+              Joelho Forte &amp; Bariátrica
+            </h1>
+            <p class="text-xs sm:text-sm text-cyan-300 font-medium">App Personalizado do Pai</p>
+          </div>
+        </div>
+        <span id="cycleBadge" class="inline-flex items-center gap-1.5 self-start sm:self-center px-3 py-1.5 rounded-full text-xs font-bold bg-cyan-500/15 text-cyan-300 border border-cyan-400/25">
+          <i data-lucide="refresh-cw" class="w-3.5 h-3.5"></i>
+          <span id="cycleLabelText">Ciclo 1 • Adaptação articular</span>
+        </span>
+      </div>
+
+      <p class="text-sm text-slate-300 leading-relaxed mb-4">
+        Treinos de segunda a sexta <strong class="text-white">sem repetir exercícios na semana</strong>, foco em fortalecimento articular sem impacto e plano alimentar bariátrico com <strong class="text-emerald-400">Whey Protein</strong> e <strong class="text-emerald-400">Creatina</strong>.
+      </p>
+
+      <!-- Seletor de Nível / Adaptação -->
+      <div class="bg-navy-950/70 border border-slate-800 rounded-xl p-3.5 mb-4">
+        <label for="levelSelect" class="block text-xs font-semibold uppercase tracking-wider text-slate-400 mb-2">
+          Nível / Adaptação atual do pai
+        </label>
+        <div class="relative">
+          <select id="levelSelect" class="w-full appearance-none bg-navy-800 border border-slate-700 hover:border-cyan-500/60 focus:border-cyan-400 text-slate-100 text-sm font-medium rounded-xl px-4 py-3 pr-10 outline-none transition cursor-pointer">
+            <option value="iniciante">Iniciante / Pós-bariátrica recente (séries curtas e mais pausa)</option>
+            <option value="adaptacao" selected>Adaptação articular (controle moderado sem impacto)</option>
+            <option value="evolucao">Evolução moderada (mais resistência e firmeza)</option>
+          </select>
+          <i data-lucide="chevron-down" class="w-4 h-4 text-slate-400 absolute right-3.5 top-1/2 -translate-y-1/2 pointer-events-none"></i>
+        </div>
+      </div>
+
+      <!-- Botão Próximo Ciclo Semanal -->
+      <div class="flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-3">
+        <button id="cycleBtn" type="button" class="inline-flex items-center justify-center gap-2 bg-emerald-500 hover:bg-emerald-400 active:scale-[0.99] text-slate-950 font-bold text-sm px-4 py-3 rounded-xl shadow-lg shadow-emerald-500/20 transition cursor-pointer">
+          <i data-lucide="shuffle" class="w-4 h-4"></i>
+          <span>Gerar Próximo Ciclo Semanal (Sem Repetir)</span>
+        </button>
+        <span id="saveToast" class="text-xs text-emerald-400 font-medium opacity-0 transition-opacity duration-300 text-center sm:text-right">
+          Progresso salvo automaticamente
+        </span>
+      </div>
+    </header>
+
+    <!-- Navegação por Abas -->
+    <nav class="grid grid-cols-3 gap-2 bg-navy-900 p-1.5 rounded-2xl border border-slate-800 mb-5" aria-label="Abas principais">
+      <button type="button" data-tab="treino" class="tab-btn active flex items-center justify-center gap-2 py-3 px-2 rounded-xl text-xs sm:text-sm font-bold transition cursor-pointer bg-cyan-400 text-slate-950 shadow">
+        <i data-lucide="dumbbell" class="w-4 h-4 shrink-0"></i>
+        <span>Treino Semanal</span>
+      </button>
+      <button type="button" data-tab="dieta" class="tab-btn flex items-center justify-center gap-2 py-3 px-2 rounded-xl text-xs sm:text-sm font-semibold text-slate-300 hover:text-white hover:bg-navy-800 transition cursor-pointer">
+        <i data-lucide="utensils" class="w-4 h-4 shrink-0"></i>
+        <span>Dieta Bariátrica</span>
+      </button>
+      <button type="button" data-tab="ia" class="tab-btn flex items-center justify-center gap-2 py-3 px-2 rounded-xl text-xs sm:text-sm font-semibold text-slate-300 hover:text-white hover:bg-navy-800 transition cursor-pointer">
+        <i data-lucide="bot" class="w-4 h-4 shrink-0"></i>
+        <span>IA Treino &amp; Dieta</span>
+      </button>
+    </nav>
+
+    <!-- ========================================================= -->
+    <!-- ABA 1: TREINO SEMANAL                                     -->
+    <!-- ========================================================= -->
+    <section id="tab-treino" class="space-y-4">
+      <div class="bg-navy-900 border border-slate-800 rounded-2xl p-4 sm:p-6 shadow-lg">
+        <!-- Seletor de Dias da Semana -->
+        <div class="mb-4">
+          <div class="flex items-center justify-between mb-2">
+            <span class="text-xs font-semibold uppercase tracking-wider text-slate-400">Escolha o dia da semana</span>
+            <span id="weekSummaryBadge" class="text-xs font-semibold text-emerald-400">0/5 dias completos</span>
+          </div>
+          <div id="daysBar" class="grid grid-cols-5 gap-1.5 sm:gap-2"></div>
+        </div>
+
+        <!-- Barra de Progresso do Dia -->
+        <div class="bg-navy-950/70 border border-slate-800/80 rounded-xl p-3.5 mb-5">
+          <div class="flex items-center justify-between text-xs mb-2">
+            <span id="progressText" class="font-semibold text-slate-200">0 de 3 exercícios concluídos hoje</span>
+            <span id="progressPercent" class="font-bold text-emerald-400">0%</span>
+          </div>
+          <div class="w-full h-2.5 bg-navy-800 rounded-full overflow-hidden">
+            <div id="progressFill" class="h-full bg-gradient-to-r from-cyan-400 to-emerald-400 rounded-full transition-all duration-300" style="width: 0%;"></div>
+          </div>
+        </div>
+
+        <!-- Conteúdo do Treino do Dia -->
+        <div id="workoutContent"></div>
+
+        <!-- Rodapé do Card de Treino -->
+        <div class="mt-5 pt-4 border-t border-slate-800 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+          <button id="resetProgressBtn" type="button" class="inline-flex items-center justify-center gap-2 text-xs font-semibold text-slate-300 hover:text-white bg-navy-800 hover:bg-slate-700 border border-slate-700 px-3.5 py-2.5 rounded-xl transition cursor-pointer">
+            <i data-lucide="rotate-ccw" class="w-3.5 h-3.5"></i>
+            <span>Limpar marcações do ciclo</span>
+          </button>
+          <span class="text-xs text-slate-400">Sem repetição de exercícios entre Segunda e Sexta</span>
+        </div>
+      </div>
+
+      <!-- Aviso de Segurança -->
+      <div class="bg-amber-500/10 border border-amber-500/30 rounded-2xl p-4 flex items-start gap-3">
+        <i data-lucide="alert-triangle" class="w-5 h-5 text-amber-400 shrink-0 mt-0.5"></i>
+        <p class="text-xs sm:text-sm text-amber-200/90 leading-relaxed">
+          <strong class="text-amber-300">Regra de segurança articular:</strong> sensação leve de esforço muscular é esperada; dor aguda, estalo doloroso ou pontada dentro do joelho pede pausa imediata e redução de amplitude. Mantenha acompanhamento médico e fisioterapêutico.
+        </p>
+      </div>
+    </section>
+
+    <!-- ========================================================= -->
+    <!-- ABA 2: DIETA BARIÁTRICA                                   -->
+    <!-- ========================================================= -->
+    <section id="tab-dieta" class="hidden space-y-4">
+      <!-- Checklist Diário de Suplementos & Hábitos Bariátricos -->
+      <div class="bg-navy-900 border border-slate-800 rounded-2xl p-4 sm:p-6 shadow-lg">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-4">
+          <div>
+            <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold bg-emerald-500/15 text-emerald-300 border border-emerald-500/25 mb-1.5">
+              <i data-lucide="check-circle-2" class="w-3.5 h-3.5"></i>
+              Checklist Diário Bariátrico
+            </span>
+            <h2 class="text-base sm:text-lg font-bold text-white">Metas essenciais de hoje</h2>
+          </div>
+          <button id="resetDietBtn" type="button" class="self-start sm:self-center text-xs font-semibold text-slate-300 hover:text-white bg-navy-800 hover:bg-slate-700 border border-slate-700 px-3 py-2 rounded-xl transition cursor-pointer">
+            Zerar checklist de hoje
+          </button>
+        </div>
+
+        <div id="dietChecklistContainer" class="grid grid-cols-1 sm:grid-cols-2 gap-3"></div>
+      </div>
+
+      <!-- Plano Alimentar Fracionado -->
+      <div class="bg-navy-900 border border-slate-800 rounded-2xl p-4 sm:p-6 shadow-lg">
+        <div class="mb-4">
+          <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold bg-cyan-500/15 text-cyan-300 border border-cyan-400/25 mb-2">
+            <i data-lucide="sparkles" class="w-3.5 h-3.5"></i>
+            Porções Pequenas • Proteína Primeiro
+          </span>
+          <h2 class="text-base sm:text-lg font-bold text-white">Roteiro Alimentar Fracionado (Bariátrica + Joelho)</h2>
+          <p class="text-xs sm:text-sm text-slate-400 mt-1">
+            Volumes reduzidos para respeitar a capacidade gástrica e proteger a massa muscular ao redor do joelho.
+          </p>
+        </div>
+
+        <div class="space-y-3">
+          <div class="bg-navy-800/80 border-l-4 border-cyan-400 rounded-xl p-4">
+            <div class="flex items-center justify-between gap-2 mb-1">
+              <strong class="text-sm sm:text-base text-white">1. Café da manhã (porção pequena + proteína)</strong>
+              <span class="text-xs font-semibold text-cyan-300 bg-cyan-500/10 px-2.5 py-0.5 rounded-full">Base proteica</span>
+            </div>
+            <p class="text-xs sm:text-sm text-slate-300 leading-relaxed">
+              1 a 2 ovos mexidos bem macios ou 1 potinho de iogurte natural/grego zero açúcar. Mastigue devagar e evite líquidos junto da refeição para não estufar.
+            </p>
+          </div>
+
+          <div class="bg-navy-800/80 border-l-4 border-emerald-400 rounded-xl p-4">
+            <div class="flex items-center justify-between gap-2 mb-1">
+              <strong class="text-sm sm:text-base text-white">2. Reforço Proteico — Whey Protein</strong>
+              <span class="text-xs font-semibold text-emerald-300 bg-emerald-500/10 px-2.5 py-0.5 rounded-full">Suplementação</span>
+            </div>
+            <p class="text-xs sm:text-sm text-slate-300 leading-relaxed">
+              1 scoop de Whey Protein (isolado, hidrolisado ou concentrado conforme tolerância) diluído em volume pequeno de água ou leite desnatado (120–150 ml), ideal no lanche ou pós-treino.
+            </p>
+          </div>
+
+          <div class="bg-navy-800/80 border-l-4 border-cyan-400 rounded-xl p-4">
+            <div class="flex items-center justify-between gap-2 mb-1">
+              <strong class="text-sm sm:text-base text-white">3. Almoço bariátrico (comece sempre pela proteína)</strong>
+              <span class="text-xs font-semibold text-cyan-300 bg-cyan-500/10 px-2.5 py-0.5 rounded-full">Volume reduzido</span>
+            </div>
+            <p class="text-xs sm:text-sm text-slate-300 leading-relaxed">
+              Porção pequena de frango desfiado, peixe assado/cozido ou carne moída magra + 1 colher de sopa de legume bem cozido + 1 a 2 colheres de carboidrato complexo (arroz integral ou purê de mandioquinha, se couber).
+            </p>
+          </div>
+
+          <div class="bg-navy-800/80 border-l-4 border-cyan-400 rounded-xl p-4">
+            <div class="flex items-center justify-between gap-2 mb-1">
+              <strong class="text-sm sm:text-base text-white">4. Lanche da tarde leve</strong>
+              <span class="text-xs font-semibold text-cyan-300 bg-cyan-500/10 px-2.5 py-0.5 rounded-full">Saciedade</span>
+            </div>
+            <p class="text-xs sm:text-sm text-slate-300 leading-relaxed">
+              Queijo branco/cottage/ricota ou patê cremoso de frango/atum em porção pequena, respeitando o intervalo de 30 minutos antes e depois para líquidos.
+            </p>
+          </div>
+
+          <div class="bg-navy-800/80 border-l-4 border-cyan-400 rounded-xl p-4">
+            <div class="flex items-center justify-between gap-2 mb-1">
+              <strong class="text-sm sm:text-base text-white">5. Jantar macio e nutritivo</strong>
+              <span class="text-xs font-semibold text-cyan-300 bg-cyan-500/10 px-2.5 py-0.5 rounded-full">Fácil digestão</span>
+            </div>
+            <p class="text-xs sm:text-sm text-slate-300 leading-relaxed">
+              Caldo proteico com frango/carne desfiada e legumes bem cozidos ou omelete macio em volume reduzido.
+            </p>
+          </div>
+
+          <div class="bg-navy-800/80 border-l-4 border-emerald-400 rounded-xl p-4">
+            <div class="flex items-center justify-between gap-2 mb-1">
+              <strong class="text-sm sm:text-base text-white">6. Creatina Monohidratada + Hidratação Fracionada</strong>
+              <span class="text-xs font-semibold text-emerald-300 bg-emerald-500/10 px-2.5 py-0.5 rounded-full">Uso diário</span>
+            </div>
+            <p class="text-xs sm:text-sm text-slate-300 leading-relaxed">
+              Creatina diária (inclusive nos dias sem treino, 3g a 5g conforme orientação profissional) dissolvida em pouca água ou junto a uma refeição leve + pequenos goles de água ao longo do dia nos intervalos das refeições.
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Aviso Nutricional -->
+      <div class="bg-amber-500/10 border border-amber-500/30 rounded-2xl p-4 flex items-start gap-3">
+        <i data-lucide="info" class="w-5 h-5 text-amber-400 shrink-0 mt-0.5"></i>
+        <p class="text-xs sm:text-sm text-amber-200/90 leading-relaxed">
+          <strong class="text-amber-300">Acompanhamento bariátrico:</strong> ajuste gramagens exatas, tipo de Whey e horários de líquidos junto ao nutricionista e cirurgião bariátrico que acompanham seu pai.
+        </p>
+      </div>
+    </section>
+
+    <!-- ========================================================= -->
+    <!-- ABA 3: IA DO TREINO & DIETA                               -->
+    <!-- ========================================================= -->
+    <section id="tab-ia" class="hidden space-y-4">
+      <div class="bg-navy-900 border border-slate-800 rounded-2xl p-4 sm:p-6 shadow-lg">
+        <div class="flex items-center justify-between gap-2 mb-3">
+          <div>
+            <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold bg-cyan-500/15 text-cyan-300 border border-cyan-400/25 mb-1.5">
+              <i data-lucide="cpu" class="w-3.5 h-3.5"></i>
+              Assistente Contextualizado
+            </span>
+            <h2 class="text-base sm:text-lg font-bold text-white">IA do Treino de Joelho &amp; Bariátrica</h2>
+          </div>
+          <span id="aiLevelTag" class="text-xs font-semibold text-emerald-300 bg-emerald-500/10 border border-emerald-500/25 px-2.5 py-1 rounded-lg">
+            Nível: Adaptação articular
+          </span>
+        </div>
+
+        <!-- Perguntas Rápidas Sugeridas -->
+        <div class="mb-4">
+          <p class="text-xs text-slate-400 font-medium mb-2">Toque em uma dúvida rápida ou digite abaixo:</p>
+          <div class="flex flex-wrap gap-2">
+            <button type="button" class="quick-q text-xs font-semibold bg-navy-800 hover:bg-navy-700 text-cyan-300 border border-slate-700 hover:border-cyan-500/50 px-3 py-2 rounded-xl transition cursor-pointer" data-q="O joelho doeu hoje, como adaptar o treino?">
+              O joelho doeu hoje, como adaptar?
+            </button>
+            <button type="button" class="quick-q text-xs font-semibold bg-navy-800 hover:bg-navy-700 text-emerald-300 border border-slate-700 hover:border-emerald-500/50 px-3 py-2 rounded-xl transition cursor-pointer" data-q="Como tomar Whey Protein na bariátrica sem estufar?">
+              Como tomar Whey sem estufar?
+            </button>
+            <button type="button" class="quick-q text-xs font-semibold bg-navy-800 hover:bg-navy-700 text-emerald-300 border border-slate-700 hover:border-emerald-500/50 px-3 py-2 rounded-xl transition cursor-pointer" data-q="Precisa tomar creatina nos dias sem treino?">
+              Creatina nos dias sem treino?
+            </button>
+            <button type="button" class="quick-q text-xs font-semibold bg-navy-800 hover:bg-navy-700 text-slate-200 border border-slate-700 hover:border-cyan-500/50 px-3 py-2 rounded-xl transition cursor-pointer" data-q="Como funciona a divisão da semana sem repetir treino?">
+              Como funciona a semana sem repetir?
+            </button>
+          </div>
+        </div>
+
+        <!-- Área de Mensagens -->
+        <div id="chatBox" class="bg-navy-950/80 border border-slate-800 rounded-2xl p-3.5 h-80 overflow-y-auto custom-scrollbar flex flex-col gap-3 mb-3">
+          <div class="bg-navy-800 border border-slate-700/80 text-slate-200 text-sm leading-relaxed p-3.5 rounded-2xl rounded-tl-sm max-w-[90%] self-start">
+            Olá! Estou sincronizado com o nível atual do seu pai (<strong class="text-cyan-300" id="aiWelcomeLevel">Adaptação articular</strong>) e com o treino de <strong class="text-white" id="aiWelcomeDay">Segunda</strong>. Pergunte sobre dor no joelho, substituição de exercícios, Whey Protein, Creatina ou porções na bariátrica!
+          </div>
+        </div>
+
+        <!-- Formulário de Envio -->
+        <form id="chatForm" class="flex gap-2">
+          <input id="chatInput" type="text" placeholder="Ex.: Como adaptar o agachamento se o joelho incomodar?" required class="flex-1 bg-navy-800 border border-slate-700 focus:border-cyan-400 text-white placeholder-slate-400 text-sm rounded-xl px-4 py-3 outline-none transition" />
+          <button type="submit" class="inline-flex items-center justify-center gap-1.5 bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-bold text-sm px-4 py-3 rounded-xl transition cursor-pointer shrink-0">
+            <span>Enviar</span>
+            <i data-lucide="send" class="w-4 h-4"></i>
+          </button>
+        </form>
+      </div>
+    </section>
+
+  </div>
+
+  <!-- ========================================================= -->
+  <!-- MODAL DE AMPLIAÇÃO DO BONECO DEMONSTRATIVO                -->
+  <!-- ========================================================= -->
+  <div id="demoModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/80 backdrop-blur-sm p-4" role="dialog" aria-modal="true" aria-labelledby="modalExTitle">
+    <div class="bg-[#131a26] border border-slate-700 rounded-2xl w-full max-w-lg p-5 shadow-2xl relative animate-fade-in">
+      <div class="flex items-start justify-between gap-3 mb-3">
+        <div>
+          <span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-xs font-bold bg-emerald-500/15 text-emerald-300 border border-emerald-500/25 mb-1">
+            Demonstração Ampliada
+          </span>
+          <h3 id="modalExTitle" class="text-base sm:text-lg font-extrabold text-white">Exercício</h3>
+        </div>
+        <button id="closeModalBtn" type="button" class="p-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-300 hover:text-white border border-slate-700 transition cursor-pointer" aria-label="Fechar janela">
+          <i data-lucide="x" class="w-5 h-5"></i>
+        </button>
+      </div>
+
+      <!-- Palco SVG Ampliado -->
+      <div class="svg-stage border border-slate-700/80 rounded-2xl p-3 mb-3 flex flex-col items-center">
+        <div id="modalSvgHost" class="w-full max-w-[360px] h-56 sm:h-64 flex items-center justify-center"></div>
+        <div id="modalCueText" class="mt-2 text-center text-xs sm:text-sm font-semibold text-cyan-300 bg-slate-900/90 border border-slate-800 px-3 py-1.5 rounded-xl w-full">
+          Observe o movimento controlado
+        </div>
+      </div>
+
+      <p id="modalExTip" class="text-xs sm:text-sm text-slate-300 leading-relaxed mb-4"></p>
+
+      <!-- Controles do Modal -->
+      <div class="flex flex-wrap items-center justify-between gap-2">
+        <div class="flex items-center gap-2">
+          <button id="modalPlayPauseBtn" type="button" class="inline-flex items-center gap-1.5 px-3.5 py-2.5 rounded-xl text-xs sm:text-sm font-bold bg-cyan-400 hover:bg-cyan-300 text-slate-950 transition cursor-pointer">
+            <i data-lucide="pause" class="w-4 h-4"></i>
+            <span>Pausar</span>
+          </button>
+          <button id="modalSlowBtn" type="button" class="inline-flex items-center gap-1.5 px-3.5 py-2.5 rounded-xl text-xs sm:text-sm font-bold bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700 transition cursor-pointer">
+            <i data-lucide="gauge" class="w-4 h-4"></i>
+            <span>Normal</span>
+          </button>
+        </div>
+        <button id="closeModalFooterBtn" type="button" class="px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold bg-emerald-500 hover:bg-emerald-400 text-slate-950 transition cursor-pointer">
+          Entendi, fechar
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // =========================================================================
+    // CONFIGURAÇÕES E BANCO DE TREINOS (SEM REPETIÇÃO NA MESMA SEMANA)
+    // =========================================================================
+    const DAYS = ["Segunda", "Terça", "Quarta", "Quinta", "Sexta"];
+    const STORAGE_KEY = "joelho_forte_bariatrica_pai_v2";
+
+    const LEVEL_PRESETS = {
+      iniciante: {
+        label: "Iniciante / Pós-bariátrica recente",
+        shortLabel: "Iniciante",
+        reps: "2x10 (pausa 60–90s)",
+        iso: "2x15–20s",
+        cardio: "8–10 min leves",
+        extraTip: "Use apoio firme das mãos e amplitude curta, sem pressa."
+      },
+      adaptacao: {
+        label: "Adaptação articular",
+        shortLabel: "Adaptação articular",
+        reps: "3x12 (pausa 60s)",
+        iso: "3x20–30s",
+        cardio: "10–15 min confortáveis",
+        extraTip: "Controle bem a subida e a descida sem trancos."
+      },
+      evolucao: {
+        label: "Evolução moderada",
+        shortLabel: "Evolução moderada",
+        reps: "3x15 (pausa 45–60s)",
+        iso: "3x30–40s",
+        cardio: "15–20 min firmes",
+        extraTip: "Pode usar elástico ou caneleira leve se não houver dor."
+      }
+    };
+
+    // 2 Ciclos semanais completos (15 exercícios únicos no Ciclo 1 + 15 variações únicas no Ciclo 2)
+    const WEEKLY_PLANS = [
+      {
+        Segunda: {
+          foco: "Quadríceps de baixo impacto e controle articular",
+          itens: [
+            { anim: "seated_ext", nome: "Extensão de joelho sentado com pausa", tipo: "reps", cue: "Estenda o joelho devagar, segure 2s no alto e desça controlando.", dica: "Sente ereto, estenda a perna sem tranco, segure 2s no alto e desça devagar." },
+            { anim: "chair_squat", nome: "Sentar e levantar de cadeira alta/banco", tipo: "reps", cue: "Jogue o quadril para trás e suba empurrando pelos calcanhares.", dica: "Joelhos alinhados com a ponta dos pés; use apoio se necessário." },
+            { anim: "wall_sit", nome: "Isometria na parede (ângulo suave)", tipo: "iso", cue: "Costas apoiadas na parede, joelhos em ângulo confortável sem dor.", dica: "Desça apenas até um ângulo confortável, longe de qualquer pontada no joelho." }
+          ]
+        },
+        Terça: {
+          foco: "Glúteo médio e estabilidade lateral do joelho",
+          itens: [
+            { anim: "glute_bridge", nome: "Elevação pélvica no colchonete", tipo: "reps", cue: "Suba o quadril contraindo glúteos e desça vértebra por vértebra.", dica: "Empurre pelos calcanhares e contraia os glúteos no topo sem arquear demais a lombar." },
+            { anim: "side_abduction", nome: "Abdução de quadril deitado de lado", tipo: "reps", cue: "Eleve a perna de cima esticada e desça sem despencar.", dica: "Eleve a perna de cima de forma lenta para dar estabilidade lateral ao joelho." },
+            { anim: "stand_abduction", nome: "Abdução em pé com apoio na parede/cadeira", tipo: "reps", cue: "Mão no apoio, abra a perna lateralmente mantendo o tronco reto.", dica: "Mantenha o tronco reto sem inclinar para o lado." }
+          ]
+        },
+        Quarta: {
+          foco: "Posterior de coxa e mobilidade sem impacto",
+          itens: [
+            { anim: "stand_hamstring", nome: "Flexão de joelho em pé com apoio frontal", tipo: "reps", cue: "Dobre o joelho levando o calcanhar atrás sem mexer a coxa.", dica: "Segure numa parede/cadeira e leve o calcanhar para trás com calma." },
+            { anim: "step_up", nome: "Step-up baixo (degrau raso com apoio)", tipo: "reps", cue: "Suba no degrau baixo empurrando com a perna da frente e desça suave.", dica: "Use degrau baixo para priorizar controle e não impacto." },
+            { anim: "ankle_mobility", nome: "Mobilidade de tornozelo e joelho", tipo: "reps", cue: "Avance o joelho sobre a ponta do pé sem tirar o calcanhar do chão.", dica: "Ajuda a melhorar a mecânica do passo." }
+          ]
+        },
+        Quinta: {
+          foco: "Cadeia posterior, quadril e core",
+          itens: [
+            { anim: "hip_hinge", nome: "Dobradiça de quadril (bom-dia leve sem carga)", tipo: "reps", cue: "Empurre o quadril para trás com coluna reta e joelhos destravados.", dica: "Jogue o quadril para trás com coluna neutra e joelhos levemente destravados." },
+            { anim: "bridge_march", nome: "Ponte com marcha alternada", tipo: "reps", cue: "Mantenha o quadril alto e tire um pé por vez do chão.", dica: "Eleve o quadril e tire um pé do chão por 1 segundo de cada vez." },
+            { anim: "plank", nome: "Prancha frontal apoiada nos antebraços/joelhos", tipo: "iso", cue: "Corpo alinhado, abdômen firme e respiração calma.", dica: "Abdômen firme e respiração contínua para estabilizar o tronco." }
+          ]
+        },
+        Sexta: {
+          foco: "Panturrilha, resistência leve e fechamento semanal",
+          itens: [
+            { anim: "calf_raise", nome: "Elevação de panturrilha em pé com apoio", tipo: "reps", cue: "Suba na ponta dos pés segurando no apoio e desça devagar.", dica: "Suba na ponta dos pés e desça completamente até o chão." },
+            { anim: "tke", nome: "Terminal Knee Extension (TKE com faixa elástica)", tipo: "reps", cue: "Estenda os últimos graus do joelho contra a resistência da faixa.", dica: "Estenda totalmente os últimos graus do joelho para ativar o vasto medial." },
+            { anim: "walk", nome: "Caminhada leve controlada no plano", tipo: "cardio", cue: "Passos curtos e leves, postura ereta e joelhos alinhados.", dica: "Passos curtos, postura ereta e ritmo confortável." }
+          ]
+        }
+      },
+      {
+        Segunda: {
+          foco: "Quadríceps — variação com tempo sob tensão",
+          itens: [
+            { anim: "assisted_squat", nome: "Agachamento assistido com apoio frontal", tipo: "reps", cue: "Segure no apoio frontal e desça em 3 segundos com controle.", dica: "Segure num apoio firme e desça em 3 segundos com total controle." },
+            { anim: "slr", nome: "Elevação da perna estendida deitado (SLR)", tipo: "reps", cue: "Trave a coxa da perna esticada e suba até a altura do outro joelho.", dica: "Trave a coxa e eleve a perna reta sem comprimir a patela." },
+            { anim: "wall_squat_partial", nome: "Agachamento parcial na parede", tipo: "reps", cue: "Deslize curto nas costas pela parede e suba sem travar o joelho.", dica: "Amplitude curta e segura, subindo sem travar bruscamente os joelhos." }
+          ]
+        },
+        Terça: {
+          foco: "Glúteos — variação em ponte e rotação externa",
+          itens: [
+            { anim: "glute_bridge_hold", nome: "Elevação pélvica com pausa de 3s no topo", tipo: "reps", cue: "Suba o quadril, segure 3 segundos contraindo forte e desça.", dica: "Segure a contração máxima do glúteo por 3 segundos antes de descer." },
+            { anim: "clamshell", nome: "Ostra (clamshell) deitado de lado", tipo: "reps", cue: "Pés juntos e joelhos dobrados: abra o joelho de cima sem girar o tronco.", dica: "Mantenha os pés unidos e abra o joelho de cima sem girar o quadril." },
+            { anim: "stand_kickback", nome: "Extensão de quadril em pé com apoio (coice)", tipo: "reps", cue: "Com apoio frontal, leve a perna estendida para trás contraindo glúteo.", dica: "Leve a perna para trás contraindo o glúteo sem arquear as costas." }
+          ]
+        },
+        Quarta: {
+          foco: "Posterior de coxa — variação no solo e passada curta",
+          itens: [
+            { anim: "long_bridge", nome: "Ponte com pés mais à frente (ênfase posterior)", tipo: "reps", cue: "Pés um passo à frente: eleve o quadril sentindo atrás da coxa.", dica: "Afaste um pouco os pés do quadril para ativar mais a parte de trás da coxa." },
+            { anim: "heel_slide", nome: "Deslizamento de calcanhar no chão (heel slide)", tipo: "reps", cue: "Deslize o calcanhar dobrando e estendendo o joelho suavemente.", dica: "Dobre e estenda o joelho deslizando o calcanhar com suavidade." },
+            { anim: "reverse_step", nome: "Passada curta para trás com apoio (reverse step)", tipo: "reps", cue: "Passo curto para trás segurando no apoio, sem descer demais.", dica: "Dê um passo curto para trás mantendo o peso bem distribuído." }
+          ]
+        },
+        Quinta: {
+          foco: "Estabilidade de quadril + tronco e equilíbrio",
+          itens: [
+            { anim: "bird_dog", nome: "Perdigueiro (bird-dog) no colchonete", tipo: "reps", cue: "Estenda braço e perna opostos mantendo a coluna estável.", dica: "Estenda braço e perna opostos mantendo o quadril alinhado." },
+            { anim: "wall_sit_cushion", nome: "Cadeira isométrica curta com almofada", tipo: "iso", cue: "Aperte levemente a almofada entre os joelhos enquanto sustenta.", dica: "Posição confortável para fortalecer sem sobrecarga articular." },
+            { anim: "bridge_abduct", nome: "Elevação pélvica com joelhos afastados", tipo: "reps", cue: "Suba o quadril mantendo leve pressão para fora nos joelhos.", dica: "Mantenha leve pressão para fora nos joelhos durante toda a subida." }
+          ]
+        },
+        Sexta: {
+          foco: "Panturrilha sentada + propriocepção e cárdio leve",
+          itens: [
+            { anim: "seated_calf", nome: "Panturrilha sentado com leve carga nas coxas", tipo: "reps", cue: "Sentado, eleve os calcanhares na ponta dos pés e desça devagar.", dica: "Fortalece o sóleo, fundamental para absorver impacto no tornozelo e joelho." },
+            { anim: "single_leg_balance", nome: "Equilíbrio unipodal leve perto de apoio", tipo: "iso", cue: "Apoie em uma perna com joelho levemente destravado perto da cadeira.", dica: "Fique em um pé só mantendo leve flexão no joelho de apoio." },
+            { anim: "bike", nome: "Bicicleta ergométrica leve ou caminhada", tipo: "cardio", cue: "Pedalada contínua e leve com banco na altura ideal.", dica: "Ajuste o banco alto o suficiente para não dobrar o joelho em excesso." }
+          ]
+        }
+      }
+    ];
+
+    const DIET_CHECKLIST_ITEMS = [
+      { id: "whey", label: "Whey Protein tomado", sub: "1 scoop em volume reduzido" },
+      { id: "creatina", label: "Creatina diária tomada", sub: "Uso contínuo (3g a 5g)" },
+      { id: "proteina", label: "Proteína priorizada nas refeições", sub: "Comer a proteína primeiro" },
+      { id: "agua", label: "Água fracionada nos intervalos", sub: "Pequenos goles longe das refeições" }
+    ];
+
+    // =========================================================================
+    // PERSISTÊNCIA NO LOCALSTORAGE
+    // =========================================================================
+    function getDefaultState() {
+      return {
+        cycleIndex: 0,
+        selectedDay: DAYS[0],
+        level: "adaptacao",
+        completed: {},
+        dietChecklist: {}
+      };
+    }
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          return {
+            ...getDefaultState(),
+            ...parsed,
+            completed: parsed.completed || {},
+            dietChecklist: parsed.dietChecklist || {}
+          };
+        }
+      } catch (err) {
+        console.warn("Não foi possível ler o localStorage:", err);
+      }
+      return getDefaultState();
+    }
+
+    let state = loadState();
+    let toastTimeout = null;
+
+    // Estado de controle das animações dos bonecos (pausa e câmera lenta por card + modal)
+    const demoControls = {}; // { [key]: { paused: boolean, slow: boolean } }
+    let activeModalContext = null; // { anim, nome, cue, dica, key }
+
+    function getDemoControl(key) {
+      if (!demoControls[key]) {
+        demoControls[key] = { paused: false, slow: false };
+      }
+      return demoControls[key];
+    }
+
+    // =========================================================================
+    // MOTOR DE BONECO ARTICULADO EM SVG (22 ANIMAÇÕES DIDÁTICAS)
+    // =========================================================================
+    function deg2rad(deg) {
+      return (deg * Math.PI) / 180;
+    }
+
+    function polarPoint(origin, length, angleDeg) {
+      const rad = deg2rad(angleDeg);
+      return {
+        x: origin.x + Math.cos(rad) * length,
+        y: origin.y + Math.sin(rad) * length
+      };
+    }
+
+    function lerp(a, b, t) {
+      return a + (b - a) * t;
+    }
+
+    // Onda suave de ida e volta (0 -> 1 -> 0) com opcional de pausa no topo
+    function pingPong(phase, holdTop = 0) {
+      const p = ((phase % 1) + 1) % 1;
+      if (holdTop <= 0) {
+        return 0.5 - 0.5 * Math.cos(p * Math.PI * 2);
+      }
+      const moveDur = (1 - holdTop) / 2;
+      if (p < moveDur) {
+        return 0.5 - 0.5 * Math.cos((p / moveDur) * Math.PI);
+      } else if (p < moveDur + holdTop) {
+        return 1;
+      } else {
+        const downP = (p - moveDur - holdTop) / moveDur;
+        return 0.5 + 0.5 * Math.cos(downP * Math.PI);
+      }
+    }
+
+    function buildFigureSVG(animType, phase) {
+      // Paleta consistente com o tema escuro (--accent: #38bdf8, --accent-2: #22c55e)
+      const C_BG_LINE = "#1e293b";
+      const C_PROP = "#475569";
+      const C_BODY = "#94a3b8";
+      const C_HEAD = "#cbd5e1";
+      const C_ACTIVE = "#38bdf8";   // Azul ciano para perna ativa
+      const C_KNEE = "#22c55e";     // Verde destaque para articulação do joelho
+      const C_ARROW = "#38bdf8";
+
+      let propsSvg = "";
+      let arrowsSvg = "";
+      let bodySvg = "";
+      let badgeLabel = "Joelho Ativo";
+
+      // Helper para desenhar segmento articulado
+      const limb = (p1, p2, color, width = 7) =>
+        `<line x1="${p1.x.toFixed(1)}" y1="${p1.y.toFixed(1)}" x2="${p2.x.toFixed(1)}" y2="${p2.y.toFixed(1)}" stroke="${color}" stroke-width="${width}" stroke-linecap="round" />`;
+
+      const joint = (p, color, r = 4.5, glow = false) =>
+        `${glow ? `<circle cx="${p.x.toFixed(1)}" cy="${p.y.toFixed(1)}" r="${r + 5}" fill="${color}" opacity="0.24" />` : ""}
+         <circle cx="${p.x.toFixed(1)}" cy="${p.y.toFixed(1)}" r="${r}" fill="${color}" stroke="#0b0f17" stroke-width="1.5" />`;
+
+      const headCircle = (p, r = 10) =>
+        `<circle cx="${p.x.toFixed(1)}" cy="${p.y.toFixed(1)}" r="${r}" fill="${C_HEAD}" />`;
+
+      const footSegment = (ankle, angleDeg, color, len = 13) => {
+        const toe = polarPoint(ankle, len, angleDeg);
+        return limb(ankle, toe, color, 5.5);
+      };
+
+      const arrowArc = (cx, cy, r, startDeg, endDeg, upDown = true) => {
+        const p1 = polarPoint({ x: cx, y: cy }, r, startDeg);
+        const p2 = polarPoint({ x: cx, y: cy }, r, endDeg);
+        return `
+          <path d="M ${p1.x.toFixed(1)} ${p1.y.toFixed(1)} A ${r} ${r} 0 0 ${upDown ? 0 : 1} ${p2.x.toFixed(1)} ${p2.y.toFixed(1)}"
+                fill="none" stroke="${C_ARROW}" stroke-width="2" stroke-dasharray="3 2" opacity="0.85" />
+          <circle cx="${p2.x.toFixed(1)}" cy="${p2.y.toFixed(1)}" r="2.8" fill="${C_KNEE}" />
+        `;
+      };
+
+      // Chão padrão
+      const floorY = 128;
+      propsSvg += `<line x1="16" y1="${floorY}" x2="224" y2="${floorY}" stroke="${C_BG_LINE}" stroke-width="2" stroke-linecap="round" />`;
+
+      switch (animType) {
+        // 1. EXTENSÃO DE JOELHO SENTADO
+        case "seated_ext": {
+          const t = pingPong(phase, 0.22);
+          // Cadeira
+          propsSvg += `
+            <rect x="64" y="84" width="38" height="6" rx="3" fill="${C_PROP}" />
+            <line x1="68" y1="50" x2="68" y2="128" stroke="${C_PROP}" stroke-width="5" stroke-linecap="round" />
+            <line x1="98" y1="88" x2="98" y2="128" stroke="${C_PROP}" stroke-width="5" stroke-linecap="round" />
+          `;
+          const hip = { x: 86, y: 80 };
+          const shoulder = { x: 75, y: 44 };
+          const head = { x: 76, y: 29 };
+          const hand = { x: 96, y: 78 };
+
+          // Perna de apoio (parada)
+          const kneeBack = { x: 116, y: 82 };
+          const ankleBack = { x: 116, y: 123 };
+
+          // Perna ativa (estende de 90° para 0°)
+          const knee = { x: 118, y: 80 };
+          const shinAngle = lerp(88, 4, t);
+          const ankle = polarPoint(knee, 42, shinAngle);
+
+          arrowsSvg += arrowArc(knee.x, knee.y, 48, 72, 10, true);
+          bodySvg +=
+            limb(hip, shoulder, C_BODY, 8) +
+            headCircle(head, 9.5) +
+            limb(shoulder, hand, C_BODY, 5.5) +
+            limb(hip, kneeBack, "#64748b", 6.5) +
+            limb(kneeBack, ankleBack, "#64748b", 6) +
+            limb(hip, knee, C_ACTIVE, 7.5) +
+            limb(knee, ankle, C_ACTIVE, 7) +
+            footSegment(ankle, shinAngle - 85, C_ACTIVE, 12) +
+            joint(hip, C_BODY, 4) +
+            joint(knee, C_KNEE, 5.5, true);
+          break;
+        }
+
+        // 2. SENTAR E LEVANTAR DE CADEIRA / AGACHAMENTO ASSISTIDO / PARCIAL
+        case "chair_squat":
+        case "assisted_squat":
+        case "wall_squat_partial": {
+          const t = pingPong(phase, 0.12);
+          if (animType === "chair_squat") {
+            propsSvg += `
+              <rect x="54" y="92" width="32" height="5" rx="2.5" fill="${C_PROP}" />
+              <line x1="58" y1="62" x2="58" y2="128" stroke="${C_PROP}" stroke-width="4.5" stroke-linecap="round" />
+              <line x1="82" y1="95" x2="82" y2="128" stroke="${C_PROP}" stroke-width="4.5" stroke-linecap="round" />
+            `;
+          } else if (animType === "assisted_squat") {
+            // Barra/apoio frontal
+            propsSvg += `
+              <line x1="158" y1="42" x2="158" y2="128" stroke="${C_PROP}" stroke-width="5" stroke-linecap="round" />
+              <line x1="146" y1="68" x2="164" y2="68" stroke="${C_ACTIVE}" stroke-width="4" stroke-linecap="round" />
+            `;
+          } else {
+            // Parede atrás
+            propsSvg += `<line x1="68" y1="24" x2="68" y2="128" stroke="${C_PROP}" stroke-width="6" stroke-linecap="round" />`;
+          }
+
+          const ankle = { x: 112, y: 123 };
+          const maxBend = animType === "wall_squat_partial" ? 0.65 : 1;
+          const knee = {
+            x: lerp(112, 128, t * maxBend),
+            y: lerp(88, 92, t * maxBend)
+          };
+          const hip = {
+            x: animType === "wall_squat_partial" ? 76 : lerp(108, 76, t * maxBend),
+            y: lerp(56, 86, t * maxBend)
+          };
+          const shoulder = {
+            x: animType === "wall_squat_partial" ? 76 : lerp(110, 92, t * maxBend),
+            y: lerp(26, 54, t * maxBend)
+          };
+          const head = { x: shoulder.x + 2, y: shoulder.y - 14 };
+          const hand =
+            animType === "assisted_squat"
+              ? { x: 154, y: 68 }
+              : animType === "wall_squat_partial"
+              ? { x: 96, y: shoulder.y + 24 }
+              : { x: shoulder.x + 26, y: shoulder.y + 12 };
+
+          arrowsSvg += `
+            <line x1="184" y1="54" x2="184" y2="90" stroke="${C_ARROW}" stroke-width="2" stroke-dasharray="3 2" />
+            <circle cx="184" cy="${lerp(54, 90, t * maxBend).toFixed(1)}" r="3.5" fill="${C_KNEE}" />
+          `;
+
+          bodySvg +=
+            limb(ankle, knee, C_ACTIVE, 7) +
+            limb(knee, hip, C_ACTIVE, 7.5) +
+            limb(hip, shoulder, C_BODY, 8) +
+            headCircle(head, 9.5) +
+            limb(shoulder, hand, C_BODY, 5.5) +
+            footSegment(ankle, 0, C_ACTIVE, 14) +
+            joint(hip, C_BODY, 4) +
+            joint(knee, C_KNEE, 5.5, true);
+          break;
+        }
+
+        // 3. ISOMETRIA NA PAREDE (WALL SIT)
+        case "wall_sit":
+        case "wall_sit_cushion": {
+          const pulse = pingPong(phase, 0);
+          propsSvg += `<line x1="72" y1="22" x2="72" y2="128" stroke="${C_PROP}" stroke-width="6" stroke-linecap="round" />`;
+          const head = { x: 82, y: 36 };
+          const shoulder = { x: 80, y: 50 };
+          const hip = { x: 80, y: 84 };
+          const knee = { x: 118, y: 86 };
+          const ankle = { x: 118, y: 123 };
+          const hand = { x: 102, y: 78 };
+
+          if (animType === "wall_sit_cushion") {
+            const rCush = lerp(7, 5, pulse);
+            propsSvg += `<ellipse cx="105" cy="85" rx="${rCush.toFixed(1)}" ry="9" fill="${C_KNEE}" opacity="0.45" stroke="${C_KNEE}" stroke-width="1.5" />`;
+          }
+
+          // Ondas de contração isométrica no joelho
+          const glowR = lerp(8, 15, pulse);
+          arrowsSvg += `<circle cx="${knee.x}" cy="${knee.y}" r="${glowR.toFixed(1)}" fill="none" stroke="${C_KNEE}" stroke-width="2" opacity="${(0.85 - pulse * 0.5).toFixed(2)}" />`;
+
+          bodySvg +=
+            limb(ankle, knee, C_ACTIVE, 7) +
+            limb(knee, hip, C_ACTIVE, 7.5) +
+            limb(hip, shoulder, C_BODY, 8) +
+            headCircle(head, 9.5) +
+            limb(shoulder, hand, C_BODY, 5.5) +
+            footSegment(ankle, 0, C_ACTIVE, 14) +
+            joint(hip, C_BODY, 4) +
+            joint(knee, C_KNEE, 5.5, true);
+          break;
+        }
+
+        // 4. ELEVAÇÃO PÉLVICA / PONTE (NORMAL, PAUSA 3S, PÉS À FRENTE, JOELHOS ABERTOS)
+        case "glute_bridge":
+        case "glute_bridge_hold":
+        case "long_bridge":
+        case "bridge_abduct": {
+          const hold = animType === "glute_bridge_hold" ? 0.35 : 0.1;
+          const t = pingPong(phase, hold);
+          const head = { x: 44, y: 116 };
+          const shoulder = { x: 62, y: 121 };
+          const hip = { x: 106, y: lerp(121, 94, t) };
+          const knee =
+            animType === "long_bridge"
+              ? { x: 152, y: lerp(96, 86, t) }
+              : { x: 138, y: lerp(88, 78, t) };
+          const ankle =
+            animType === "long_bridge"
+              ? { x: 174, y: 123 }
+              : { x: 150, y: 123 };
+
+          arrowsSvg += `
+            <line x1="106" y1="118" x2="106" y2="86" stroke="${C_ARROW}" stroke-width="2" stroke-dasharray="3 2" />
+            <circle cx="106" cy="${lerp(118, 86, t).toFixed(1)}" r="3.2" fill="${C_KNEE}" />
+          `;
+
+          if (animType === "bridge_abduct") {
+            arrowsSvg += `<text x="138" y="64" fill="${C_KNEE}" font-size="9" font-weight="bold" text-anchor="middle">↔ Joelhos firmes</text>`;
+          }
+
+          bodySvg +=
+            limb(shoulder, hip, C_BODY, 8) +
+            headCircle(head, 9) +
+            limb(shoulder, { x: 96, y: 123 }, C_BODY, 5) +
+            limb(hip, knee, C_ACTIVE, 7.5) +
+            limb(knee, ankle, C_ACTIVE, 7) +
+            footSegment(ankle, 0, C_ACTIVE, 13) +
+            joint(hip, C_ACTIVE, 4.5) +
+            joint(knee, C_KNEE, 5.5, true);
+          break;
+        }
+
+        // 5. PONTE COM MARCHA ALTERNADA
+        case "bridge_march": {
+          const t = pingPong(phase, 0.15);
+          const head = { x: 44, y: 116 };
+          const shoulder = { x: 62, y: 121 };
+          const hip = { x: 106, y: 95 };
+          // Perna de base
+          const kneeBase = { x: 138, y: 78 };
+          const ankleBase = { x: 150, y: 123 };
+          // Perna que marcha
+          const kneeLift = { x: lerp(138, 114, t), y: lerp(78, 62, t) };
+          const ankleLift = { x: lerp(150, 144, t), y: lerp(123, 72, t) };
+
+          arrowsSvg += arrowArc(126, 86, 30, 30, -35, true);
+
+          bodySvg +=
+            limb(shoulder, hip, C_BODY, 8) +
+            headCircle(head, 9) +
+            limb(hip, kneeBase, "#64748b", 6.5) +
+            limb(kneeBase, ankleBase, "#64748b", 6) +
+            limb(hip, kneeLift, C_ACTIVE, 7.5) +
+            limb(kneeLift, ankleLift, C_ACTIVE, 7) +
+            joint(hip, C_BODY, 4) +
+            joint(kneeLift, C_KNEE, 5.5, true);
+          break;
+        }
+
+        // 6. ABDUÇÃO DE QUADRIL DEITADO DE LADO / OSTRA (CLAMSHELL)
+        case "side_abduction":
+        case "clamshell": {
+          const t = pingPong(phase, 0.15);
+          const head = { x: 42, y: 112 };
+          const shoulder = { x: 60, y: 118 };
+          const hip = { x: 106, y: 118 };
+
+          if (animType === "side_abduction") {
+            const kneeBottom = { x: 146, y: 121 };
+            const ankleBottom = { x: 186, y: 122 };
+            const legAngle = lerp(-2, -34, t);
+            const kneeTop = polarPoint(hip, 42, legAngle);
+            const ankleTop = polarPoint(kneeTop, 40, legAngle);
+
+            arrowsSvg += arrowArc(hip.x, hip.y, 68, -4, -36, true);
+
+            bodySvg +=
+              limb(shoulder, hip, C_BODY, 8) +
+              headCircle(head, 9) +
+              limb(hip, kneeBottom, "#64748b", 6.5) +
+              limb(kneeBottom, ankleBottom, "#64748b", 6) +
+              limb(hip, kneeTop, C_ACTIVE, 7.5) +
+              limb(kneeTop, ankleTop, C_ACTIVE, 7) +
+              joint(hip, C_BODY, 4.5) +
+              joint(kneeTop, C_KNEE, 5.5, true);
+          } else {
+            // Clamshell (joelhos dobrados, pés juntos)
+            const ankle = { x: 162, y: 121 };
+            const kneeBottom = { x: 136, y: 121 };
+            const kneeTop = { x: 136, y: lerp(117, 90, t) };
+
+            arrowsSvg += `
+              <line x1="136" y1="115" x2="136" y2="88" stroke="${C_ARROW}" stroke-width="2" stroke-dasharray="3 2" />
+              <circle cx="136" cy="${lerp(115, 88, t).toFixed(1)}" r="3" fill="${C_KNEE}" />
+            `;
+
+            bodySvg +=
+              limb(shoulder, hip, C_BODY, 8) +
+              headCircle(head, 9) +
+              limb(hip, kneeBottom, "#64748b", 6.5) +
+              limb(kneeBottom, ankle, "#64748b", 6) +
+              limb(hip, kneeTop, C_ACTIVE, 7.5) +
+              limb(kneeTop, ankle, C_ACTIVE, 7) +
+              joint(hip, C_BODY, 4.5) +
+              joint(kneeTop, C_KNEE, 5.5, true);
+          }
+          break;
+        }
+
+        // 7. ABDUÇÃO EM PÉ COM APOIO
+        case "stand_abduction": {
+          const t = pingPong(phase, 0.12);
+          propsSvg += `<line x1="68" y1="36" x2="68" y2="128" stroke="${C_PROP}" stroke-width="5" stroke-linecap="round" />`;
+          const head = { x: 112, y: 26 };
+          const shoulder = { x: 112, y: 40 };
+          const hip = { x: 112, y: 74 };
+          const hand = { x: 70, y: 58 };
+
+          // Perna de apoio
+          const kneeBase = { x: 108, y: 100 };
+          const ankleBase = { x: 108, y: 124 };
+
+          // Perna que abre lateralmente
+          const angle = lerp(84, 48, t);
+          const knee = polarPoint(hip, 26, angle);
+          const ankle = polarPoint(knee, 25, angle);
+
+          arrowsSvg += arrowArc(hip.x, hip.y, 46, 80, 48, true);
+
+          bodySvg +=
+            limb(shoulder, hip, C_BODY, 8) +
+            headCircle(head, 9.5) +
+            limb(shoulder, hand, C_BODY, 5.5) +
+            limb(hip, kneeBase, "#64748b", 6.5) +
+            limb(kneeBase, ankleBase, "#64748b", 6) +
+            limb(hip, knee, C_ACTIVE, 7.5) +
+            limb(knee, ankle, C_ACTIVE, 7) +
+            joint(hip, C_BODY, 4) +
+            joint(knee, C_KNEE, 5.5, true);
+          break;
+        }
+
+        // 8. FLEXÃO DE JOELHO EM PÉ / COICE DE GLÚTEO EM PÉ
+        case "stand_hamstring":
+        case "stand_kickback": {
+          const t = pingPong(phase, 0.12);
+          propsSvg += `<line x1="152" y1="36" x2="152" y2="128" stroke="${C_PROP}" stroke-width="5" stroke-linecap="round" />`;
+          const head = { x: 114, y: 26 };
+          const shoulder = { x: 114, y: 40 };
+          const hip = { x: 112, y: 74 };
+          const hand = { x: 150, y: 58 };
+
+          // Perna de apoio
+          const kneeBase = { x: 114, y: 100 };
+          const ankleBase = { x: 114, y: 124 };
+
+          let knee, ankle;
+          if (animType === "stand_hamstring") {
+            knee = { x: 110, y: 100 };
+            const shinAngle = lerp(90, 175, t);
+            ankle = polarPoint(knee, 26, shinAngle);
+            arrowsSvg += arrowArc(knee.x, knee.y, 32, 95, 172, false);
+          } else {
+            const hipAngle = lerp(92, 134, t);
+            knee = polarPoint(hip, 26, hipAngle);
+            ankle = polarPoint(knee, 25, hipAngle);
+            arrowsSvg += arrowArc(hip.x, hip.y, 48, 95, 134, false);
+          }
+
+          bodySvg +=
+            limb(shoulder, hip, C_BODY, 8) +
+            headCircle(head, 9.5) +
+            limb(shoulder, hand, C_BODY, 5.5) +
+            limb(hip, kneeBase, "#64748b", 6.5) +
+            limb(kneeBase, ankleBase, "#64748b", 6) +
+            limb(hip, knee, C_ACTIVE, 7.5) +
+            limb(knee, ankle, C_ACTIVE, 7) +
+            joint(hip, C_BODY, 4) +
+            joint(knee, C_KNEE, 5.5, true);
+          break;
+        }
+
+        // 9. STEP-UP BAIXO / PASSADA CURTA PARA TRÁS
+        case "step_up":
+        case "reverse_step": {
+          const t = pingPong(phase, 0.14);
+          if (animType === "step_up") {
+            // Degrau baixo
+            propsSvg += `<rect x="114" y="110" width="46" height="18" rx="3" fill="${C_PROP}" />`;
+            const ankleFront = { x: 132, y: 107 };
+            const kneeFront = { x: lerp(138, 132, t), y: lerp(84, 78, t) };
+            const hip = { x: lerp(104, 130, t), y: lerp(64, 48, t) };
+            const shoulder = { x: hip.x + 2, y: hip.y - 30 };
+            const head = { x: shoulder.x + 2, y: shoulder.y - 13 };
+            const kneeBack = { x: lerp(102, 128, t), y: lerp(96, 78, t) };
+            const ankleBack = { x: lerp(98, 126, t), y: lerp(124, 106, t) };
+
+            arrowsSvg += `
+              <line x1="176" y1="74" x2="176" y2="46" stroke="${C_ARROW}" stroke-width="2" stroke-dasharray="3 2" />
+              <circle cx="176" cy="${lerp(74, 46, t).toFixed(1)}" r="3.2" fill="${C_KNEE}" />
+            `;
+
+            bodySvg +=
+              limb(hip, kneeBack, "#64748b", 6.5) +
+              limb(kneeBack, ankleBack, "#64748b", 6) +
+              limb(ankleFront, kneeFront, C_ACTIVE, 7) +
+              limb(kneeFront, hip, C_ACTIVE, 7.5) +
+              limb(hip, shoulder, C_BODY, 8) +
+              headCircle(head, 9.5) +
+              limb(shoulder, { x: shoulder.x + 14, y: shoulder.y + 22 }, C_BODY, 5.5) +
+              joint(hip, C_BODY, 4) +
+              joint(kneeFront, C_KNEE, 5.5, true);
+          } else {
+            // Passada curta para trás com apoio frontal
+            propsSvg += `<line x1="164" y1="36" x2="164" y2="128" stroke="${C_PROP}" stroke-width="5" stroke-linecap="round" />`;
+            const ankleFront = { x: 132, y: 124 };
+            const kneeFront = { x: lerp(132, 136, t), y: lerp(96, 100, t) };
+            const hip = { x: lerp(130, 118, t), y: lerp(68, 76, t) };
+            const shoulder = { x: hip.x + 2, y: hip.y - 30 };
+            const head = { x: shoulder.x + 2, y: shoulder.y - 13 };
+            const hand = { x: 162, y: 58 };
+            const kneeBack = { x: lerp(128, 96, t), y: lerp(96, 106, t) };
+            const ankleBack = { x: lerp(128, 84, t), y: 124 };
+
+            arrowsSvg += `
+              <line x1="126" y1="118" x2="86" y2="118" stroke="${C_ARROW}" stroke-width="2" stroke-dasharray="3 2" />
+              <circle cx="${lerp(126, 86, t).toFixed(1)}" cy="118" r="3" fill="${C_KNEE}" />
+            `;
+
+            bodySvg +=
+              limb(hip, kneeBack, "#64748b", 6.5) +
+              limb(kneeBack, ankleBack, "#64748b", 6) +
+              limb(ankleFront, kneeFront, C_ACTIVE, 7) +
+              limb(kneeFront, hip, C_ACTIVE, 7.5) +
+              limb(hip, shoulder, C_BODY, 8) +
+              headCircle(head, 9.5) +
+              limb(shoulder, hand, C_BODY, 5.5) +
+              joint(hip, C_BODY, 4) +
+              joint(kneeFront, C_KNEE, 5.5, true);
+          }
+          break;
+        }
+
+        // 10. MOBILIDADE DE TORNOZELO E JOELHO
+        case "ankle_mobility": {
+          const t = pingPong(phase, 0.12);
+          propsSvg += `<line x1="158" y1="36" x2="158" y2="128" stroke="${C_PROP}" stroke-width="5" stroke-linecap="round" />`;
+          const ankleFront = { x: 128, y: 124 };
+          const kneeFront = { x: lerp(128, 146, t), y: lerp(96, 99, t) };
+          const hip = { x: lerp(114, 122, t), y: lerp(68, 71, t) };
+          const shoulder = { x: hip.x + 4, y: hip.y - 30 };
+          const head = { x: shoulder.x + 2, y: shoulder.y - 13 };
+          const hand = { x: 156, y: 58 };
+          const kneeBack = { x: 96, y: 100 };
+          const ankleBack = { x: 86, y: 124 };
+
+          arrowsSvg += `
+            <line x1="126" y1="84" x2="148" y2="84" stroke="${C_ARROW}" stroke-width="2" stroke-dasharray="3 2" />
+            <circle cx="${lerp(126, 148, t).toFixed(1)}" cy="84" r="3.2" fill="${C_KNEE}" />
+          `;
+
+          bodySvg +=
+            limb(hip, kneeBack, "#64748b", 6.5) +
+            limb(kneeBack, ankleBack, "#64748b", 6) +
+            limb(ankleFront, kneeFront, C_ACTIVE, 7) +
+            limb(kneeFront, hip, C_ACTIVE, 7.5) +
+            limb(hip, shoulder, C_BODY, 8) +
+            headCircle(head, 9.5) +
+            limb(shoulder, hand, C_BODY, 5.5) +
+            footSegment(ankleFront, 0, C_ACTIVE, 14) +
+            joint(ankleFront, C_ACTIVE, 4.5) +
+            joint(kneeFront, C_KNEE, 5.5, true);
+          break;
+        }
+
+        // 11. DOBRADIÇA DE QUADRIL (BOM-DIA LEVE / RDL SEM CARGA)
+        case "hip_hinge": {
+          const t = pingPong(phase, 0.14);
+          const ankle = { x: 118, y: 124 };
+          const knee = { x: lerp(118, 122, t), y: 94 };
+          const hip = { x: lerp(116, 94, t), y: lerp(64, 68, t) };
+          const torsoAngle = lerp(-86, -24, t);
+          const shoulder = polarPoint(hip, 34, torsoAngle);
+          const head = polarPoint(shoulder, 13, torsoAngle);
+          const hand = { x: shoulder.x + 4, y: shoulder.y + 24 };
+
+          arrowsSvg += arrowArc(hip.x, hip.y, 38, -82, -22, false);
+
+          bodySvg +=
+            limb(ankle, knee, C_ACTIVE, 7) +
+            limb(knee, hip, C_ACTIVE, 7.5) +
+            limb(hip, shoulder, C_BODY, 8) +
+            headCircle(head, 9.5) +
+            limb(shoulder, hand, C_BODY, 5.5) +
+            footSegment(ankle, 0, C_ACTIVE, 14) +
+            joint(hip, C_ACTIVE, 5) +
+            joint(knee, C_KNEE, 5.5, true);
+          break;
+        }
+
+        // 12. PRANCHA FRONTAL APOIADA
+        case "plank": {
+          const pulse = pingPong(phase, 0);
+          const toe = { x: 52, y: 123 };
+          const knee = { x: 84, y: 122 };
+          const hip = { x: 116, y: 98 };
+          const shoulder = { x: 158, y: 96 };
+          const elbow = { x: 158, y: 122 };
+          const hand = { x: 176, y: 122 };
+          const head = { x: 174, y: 88 };
+
+          const glowR = lerp(7, 13, pulse);
+          arrowsSvg += `<circle cx="136" cy="97" r="${glowR.toFixed(1)}" fill="none" stroke="${C_KNEE}" stroke-width="2" opacity="${(0.8 - pulse * 0.45).toFixed(2)}" />`;
+
+          bodySvg +=
+            limb(toe, knee, C_ACTIVE, 6.5) +
+            limb(knee, hip, C_ACTIVE, 7.5) +
+            limb(hip, shoulder, C_BODY, 8) +
+            headCircle(head, 9) +
+            limb(shoulder, elbow, C_BODY, 6) +
+            limb(elbow, hand, C_BODY, 5.5) +
+            joint(hip, C_BODY, 4.5) +
+            joint(knee, C_KNEE, 5.5, true);
+          break;
+        }
+
+        // 13. ELEVAÇÃO DE PANTURRILHA EM PÉ
+        case "calf_raise": {
+          const t = pingPong(phase, 0.16);
+          propsSvg += `<line x1="152" y1="36" x2="152" y2="128" stroke="${C_PROP}" stroke-width="5" stroke-linecap="round" />`;
+          const lift = lerp(0, 12, t);
+          const toe = { x: 126, y: 124 };
+          const ankle = { x: 114, y: 123 - lift };
+          const knee = { x: 114, y: 94 - lift };
+          const hip = { x: 114, y: 64 - lift };
+          const shoulder = { x: 114, y: 34 - lift };
+          const head = { x: 114, y: 20 - lift };
+          const hand = { x: 150, y: 54 - lift * 0.5 };
+
+          arrowsSvg += `
+            <line x1="90" y1="122" x2="90" y2="104" stroke="${C_ARROW}" stroke-width="2" stroke-dasharray="3 2" />
+            <circle cx="90" cy="${(122 - lift * 1.4).toFixed(1)}" r="3.2" fill="${C_KNEE}" />
+          `;
+
+          bodySvg +=
+            limb(toe, ankle, C_ACTIVE, 5.5) +
+            limb(ankle, knee, C_ACTIVE, 7) +
+            limb(knee, hip, C_ACTIVE, 7.5) +
+            limb(hip, shoulder, C_BODY, 8) +
+            headCircle(head, 9.5) +
+            limb(shoulder, hand, C_BODY, 5.5) +
+            joint(ankle, C_ACTIVE, 4.5) +
+            joint(knee, C_KNEE, 5.5, true);
+          break;
+        }
+
+        // 14. TERMINAL KNEE EXTENSION (TKE COM FAIXA ELÁSTICA)
+        case "tke": {
+          const t = pingPong(phase, 0.2);
+          // Poste + faixa elástica atrás do joelho
+          propsSvg += `<line x1="168" y1="30" x2="168" y2="128" stroke="${C_PROP}" stroke-width="6" stroke-linecap="round" />`;
+          const ankle = { x: 114, y: 124 };
+          const knee = { x: lerp(128, 114, t), y: lerp(96, 94, t) };
+          const hip = { x: 112, y: 64 };
+          const shoulder = { x: 112, y: 34 };
+          const head = { x: 113, y: 20 };
+
+          // Faixa elástica conectando poste ao joelho
+          propsSvg += `<line x1="168" y1="95" x2="${knee.x.toFixed(1)}" y2="${knee.y.toFixed(1)}" stroke="${C_KNEE}" stroke-width="3.5" stroke-dasharray="4 2" />`;
+          arrowsSvg += `
+            <line x1="132" y1="82" x2="112" y2="82" stroke="${C_ARROW}" stroke-width="2" />
+            <circle cx="${knee.x.toFixed(1)}" cy="82" r="3" fill="${C_KNEE}" />
+          `;
+
+          bodySvg +=
+            limb(ankle, knee, C_ACTIVE, 7) +
+            limb(knee, hip, C_ACTIVE, 7.5) +
+            limb(hip, shoulder, C_BODY, 8) +
+            headCircle(head, 9.5) +
+            limb(shoulder, { x: 124, y: 58 }, C_BODY, 5.5) +
+            footSegment(ankle, 0, C_ACTIVE, 14) +
+            joint(hip, C_BODY, 4) +
+            joint(knee, C_KNEE, 6, true);
+          break;
+        }
+
+        // 15. CAMINHADA LEVE CONTROLADA
+        case "walk": {
+          const swing = Math.sin(phase * Math.PI * 2);
+          const bob = Math.abs(Math.cos(phase * Math.PI * 2)) * 3;
+          const hip = { x: 116, y: 68 - bob };
+          const shoulder = { x: 118, y: 38 - bob };
+          const head = { x: 120, y: 24 - bob };
+
+          const leg1Angle = 90 - swing * 24;
+          const knee1 = polarPoint(hip, 28, leg1Angle);
+          const ankle1 = polarPoint(knee1, 28, leg1Angle + (swing > 0 ? 8 : 22));
+
+          const leg2Angle = 90 + swing * 24;
+          const knee2 = polarPoint(hip, 28, leg2Angle);
+          const ankle2 = polarPoint(knee2, 28, leg2Angle + (swing < 0 ? 8 : 22));
+
+          arrowsSvg += `<line x1="84" y1="118" x2="148" y2="118" stroke="${C_ARROW}" stroke-width="2" stroke-dasharray="4 3" />`;
+
+          bodySvg +=
+            limb(hip, knee2, "#64748b", 6.5) +
+            limb(knee2, ankle2, "#64748b", 6) +
+            limb(hip, knee1, C_ACTIVE, 7.5) +
+            limb(knee1, ankle1, C_ACTIVE, 7) +
+            limb(hip, shoulder, C_BODY, 8) +
+            headCircle(head, 9.5) +
+            limb(shoulder, polarPoint(shoulder, 24, 90 + swing * 22), C_BODY, 5.5) +
+            joint(hip, C_BODY, 4) +
+            joint(knee1, C_KNEE, 5.5, true);
+          break;
+        }
+
+        // 16. ELEVAÇÃO DA PERNA ESTENDIDA DEITADO (SLR)
+        case "slr": {
+          const t = pingPong(phase, 0.16);
+          const head = { x: 42, y: 114 };
+          const shoulder = { x: 60, y: 120 };
+          const hip = { x: 104, y: 120 };
+
+          // Perna de apoio dobrada (protege lombar)
+          const kneeBent = { x: 132, y: 92 };
+          const ankleBent = { x: 146, y: 123 };
+
+          // Perna ativa totalmente estendida
+          const legAngle = lerp(-2, -38, t);
+          const knee = polarPoint(hip, 42, legAngle);
+          const ankle = polarPoint(knee, 40, legAngle);
+
+          arrowsSvg += arrowArc(hip.x, hip.y, 70, -4, -38, true);
+
+          bodySvg +=
+            limb(shoulder, hip, C_BODY, 8) +
+            headCircle(head, 9) +
+            limb(hip, kneeBent, "#64748b", 6.5) +
+            limb(kneeBent, ankleBent, "#64748b", 6) +
+            limb(hip, knee, C_ACTIVE, 7.5) +
+            limb(knee, ankle, C_ACTIVE, 7) +
+            footSegment(ankle, legAngle - 85, C_ACTIVE, 11) +
+            joint(hip, C_BODY, 4.5) +
+            joint(knee, C_KNEE, 5.5, true);
+          break;
+        }
+
+        // 17. DESLIZAMENTO DE CALCANHAR NO CHÃO (HEEL SLIDE)
+        case "heel_slide": {
+          const t = pingPong(phase, 0.15);
+          const head = { x: 42, y: 114 };
+          const shoulder = { x: 60, y: 120 };
+          const hip = { x: 104, y: 120 };
+
+          const ankle = { x: lerp(186, 138, t), y: 122 };
+          const knee = { x: lerp(146, 126, t), y: lerp(120, 86, t) };
+
+          arrowsSvg += `
+            <line x1="186" y1="114" x2="138" y2="114" stroke="${C_ARROW}" stroke-width="2" stroke-dasharray="3 2" />
+            <circle cx="${ankle.x.toFixed(1)}" cy="114" r="3" fill="${C_KNEE}" />
+          `;
+
+          bodySvg +=
+            limb(shoulder, hip, C_BODY, 8) +
+            headCircle(head, 9) +
+            limb(hip, knee, C_ACTIVE, 7.5) +
+            limb(knee, ankle, C_ACTIVE, 7) +
+            footSegment(ankle, -70, C_ACTIVE, 11) +
+            joint(hip, C_BODY, 4.5) +
+            joint(knee, C_KNEE, 5.5, true);
+          break;
+        }
+
+        // 18. PERDIGUEIRO (BIRD-DOG)
+        case "bird_dog": {
+          const t = pingPong(phase, 0.2);
+          const shoulder = { x: 146, y: 84 };
+          const hip = { x: 96, y: 86 };
+          const head = { x: 164, y: 78 };
+
+          // Apoios fixos
+          const handBase = { x: 146, y: 123 };
+          const kneeBase = { x: 96, y: 123 };
+          const footBase = { x: 76, y: 123 };
+
+          // Braço e perna opostos que estendem
+          const handActive = { x: lerp(148, 184, t), y: lerp(122, 82, t) };
+          const kneeActive = { x: lerp(96, 62, t), y: lerp(122, 86, t) };
+          const ankleActive = { x: lerp(78, 32, t), y: lerp(122, 86, t) };
+
+          arrowsSvg += `
+            <line x1="64" y1="74" x2="32" y2="74" stroke="${C_ARROW}" stroke-width="2" stroke-dasharray="3 2" />
+            <circle cx="${lerp(64, 32, t).toFixed(1)}" cy="74" r="3" fill="${C_KNEE}" />
+          `;
+
+          bodySvg +=
+            limb(shoulder, handBase, "#64748b", 5.5) +
+            limb(hip, kneeBase, "#64748b", 6.5) +
+            limb(kneeBase, footBase, "#64748b", 5.5) +
+            limb(hip, shoulder, C_BODY, 8) +
+            headCircle(head, 9) +
+            limb(shoulder, handActive, C_ACTIVE, 6) +
+            limb(hip, kneeActive, C_ACTIVE, 7.5) +
+            limb(kneeActive, ankleActive, C_ACTIVE, 7) +
+            joint(hip, C_BODY, 4) +
+            joint(kneeActive, C_KNEE, 5.5, true);
+          break;
+        }
+
+        // 19. EQUILÍBRIO UNIPODAL LEVE PERTO DE APOIO
+        case "single_leg_balance": {
+          const sway = Math.sin(phase * Math.PI * 2) * 2.5;
+          propsSvg += `<line x1="72" y1="36" x2="72" y2="128" stroke="${C_PROP}" stroke-width="5" stroke-linecap="round" />`;
+          const ankle = { x: 118, y: 124 };
+          const knee = { x: 120 + sway * 0.5, y: 95 };
+          const hip = { x: 118 + sway, y: 66 };
+          const shoulder = { x: 118 + sway, y: 36 };
+          const head = { x: 118 + sway, y: 22 };
+          const handLeft = { x: 76, y: 58 };
+          const kneeRaised = { x: 132 + sway, y: 84 };
+          const ankleRaised = { x: 122 + sway, y: 106 };
+
+          arrowsSvg += `<circle cx="${knee.x.toFixed(1)}" cy="${knee.y}" r="11" fill="none" stroke="${C_KNEE}" stroke-width="2" stroke-dasharray="3 2" />`;
+
+          bodySvg +=
+            limb(hip, kneeRaised, "#64748b", 6.5) +
+            limb(kneeRaised, ankleRaised, "#64748b", 6) +
+            limb(ankle, knee, C_ACTIVE, 7) +
+            limb(knee, hip, C_ACTIVE, 7.5) +
+            limb(hip, shoulder, C_BODY, 8) +
+            headCircle(head, 9.5) +
+            limb(shoulder, handLeft, C_BODY, 5.5) +
+            footSegment(ankle, 0, C_ACTIVE, 14) +
+            joint(hip, C_BODY, 4) +
+            joint(knee, C_KNEE, 5.5, true);
+          break;
+        }
+
+        // 20. BICICLETA ERGOMÉTRICA LEVE
+        case "bike": {
+          const angle = phase * Math.PI * 2;
+          const crank = { x: 126, y: 104 };
+          const rPedal = 14;
+          const pedal = {
+            x: crank.x + Math.cos(angle) * rPedal,
+            y: crank.y + Math.sin(angle) * rPedal
+          };
+          // Estrutura da bike ergométrica
+          propsSvg += `
+            <line x1="94" y1="74" x2="94" y2="126" stroke="${C_PROP}" stroke-width="5" stroke-linecap="round" />
+            <rect x="82" y="70" width="22" height="5" rx="2.5" fill="${C_PROP}" />
+            <line x1="94" y1="104" x2="148" y2="104" stroke="${C_PROP}" stroke-width="5" stroke-linecap="round" />
+            <line x1="148" y1="54" x2="148" y2="126" stroke="${C_PROP}" stroke-width="5" stroke-linecap="round" />
+            <line x1="138" y1="54" x2="154" y2="54" stroke="${C_PROP}" stroke-width="5" stroke-linecap="round" />
+            <circle cx="${crank.x}" cy="${crank.y}" r="${rPedal}" fill="none" stroke="${C_ARROW}" stroke-width="1.8" stroke-dasharray="3 2" />
+          `;
+
+          const hip = { x: 94, y: 67 };
+          const shoulder = { x: 112, y: 38 };
+          const head = { x: 118, y: 24 };
+          const hand = { x: 146, y: 54 };
+
+          // Cinemática aproximada do joelho na pedalada
+          const knee = {
+            x: lerp(116, 134, 0.5 + 0.5 * Math.cos(angle)),
+            y: lerp(72, 86, 0.5 + 0.5 * Math.sin(angle))
+          };
+
+          bodySvg +=
+            limb(hip, shoulder, C_BODY, 8) +
+            headCircle(head, 9.5) +
+            limb(shoulder, hand, C_BODY, 5.5) +
+            limb(hip, knee, C_ACTIVE, 7.5) +
+            limb(knee, pedal, C_ACTIVE, 7) +
+            joint(pedal, C_ACTIVE, 4) +
+            joint(hip, C_BODY, 4) +
+            joint(knee, C_KNEE, 5.5, true);
+          break;
+        }
+
+        default: {
+          // Fallback genérico seguro
+          const t = pingPong(phase, 0.15);
+          const hip = { x: 110, y: 74 };
+          const shoulder = { x: 110, y: 42 };
+          const head = { x: 110, y: 26 };
+          const knee = { x: 122, y: lerp(96, 84, t) };
+          const ankle = { x: 116, y: 124 };
+          bodySvg +=
+            limb(shoulder, hip, C_BODY, 8) +
+            headCircle(head, 9.5) +
+            limb(hip, knee, C_ACTIVE, 7.5) +
+            limb(knee, ankle, C_ACTIVE, 7) +
+            joint(knee, C_KNEE, 5.5, true);
+        }
+      }
+
+      return `
+        <svg viewBox="0 0 240 142" class="w-full h-full overflow-visible" aria-hidden="true">
+          ${propsSvg}
+          ${arrowsSvg}
+          ${bodySvg}
+          <g transform="translate(10, 12)">
+            <circle cx="5" cy="5" r="4" fill="${C_KNEE}" />
+            <text x="14" y="8.5" fill="#94a3b8" font-size="8.5" font-weight="600">${badgeLabel}</text>
+          </g>
+        </svg>
+      `;
+    }
+
+    // =========================================================================
+    // MODAL DE AMPLIAÇÃO DO BONECO
+    // =========================================================================
+    const demoModal = document.getElementById("demoModal");
+    const modalExTitle = document.getElementById("modalExTitle");
+    const modalSvgHost = document.getElementById("modalSvgHost");
+    const modalCueText = document.getElementById("modalCueText");
+    const modalExTip = document.getElementById("modalExTip");
+    const modalPlayPauseBtn = document.getElementById("modalPlayPauseBtn");
+    const modalSlowBtn = document.getElementById("modalSlowBtn");
+
+    function updateModalButtons() {
+      if (!activeModalContext) return;
+      const ctrl = getDemoControl(activeModalContext.key);
+      modalPlayPauseBtn.innerHTML = ctrl.paused
+        ? `<i data-lucide="play" class="w-4 h-4"></i><span>Continuar</span>`
+        : `<i data-lucide="pause" class="w-4 h-4"></i><span>Pausar</span>`;
+      modalSlowBtn.innerHTML = `<i data-lucide="gauge" class="w-4 h-4"></i><span>${ctrl.slow ? "Câmera Lenta" : "Normal"}</span>`;
+      if (ctrl.slow) {
+        modalSlowBtn.classList.add("border-cyan-400", "text-cyan-300");
+      } else {
+        modalSlowBtn.classList.remove("border-cyan-400", "text-cyan-300");
+      }
+      if (window.lucide) lucide.createIcons();
+    }
+
+    function openDemoModal(ex, key) {
+      activeModalContext = { ...ex, key };
+      modalExTitle.textContent = ex.nome;
+      modalCueText.textContent = ex.cue || "Execute o movimento de forma lenta e controlada";
+      modalExTip.textContent = ex.dica;
+      modalSvgHost.innerHTML = buildFigureSVG(ex.anim, 0.25);
+      demoModal.classList.remove("hidden");
+      demoModal.classList.add("flex");
+      updateModalButtons();
+    }
+
+    function closeDemoModal() {
+      activeModalContext = null;
+      demoModal.classList.add("hidden");
+      demoModal.classList.remove("flex");
+    }
+
+    document.getElementById("closeModalBtn").onclick = closeDemoModal;
+    document.getElementById("closeModalFooterBtn").onclick = closeDemoModal;
+    demoModal.onclick = (e) => {
+      if (e.target === demoModal) closeDemoModal();
+    };
+
+    modalPlayPauseBtn.onclick = () => {
+      if (!activeModalContext) return;
+      const ctrl = getDemoControl(activeModalContext.key);
+      ctrl.paused = !ctrl.paused;
+      updateModalButtons();
+      renderWorkout();
+    };
+
+    modalSlowBtn.onclick = () => {
+      if (!activeModalContext) return;
+      const ctrl = getDemoControl(activeModalContext.key);
+      ctrl.slow = !ctrl.slow;
+      updateModalButtons();
+      renderWorkout();
+    };
+
+    // Loop contínuo de animação (60fps suave) para todos os bonecos visíveis e modal
+    let lastTimestamp = null;
+    const animPhases = {}; // { [key]: number }
+
+    function animationLoop(timestamp) {
+      if (lastTimestamp === null) lastTimestamp = timestamp;
+      const dt = (timestamp - lastTimestamp) / 1000;
+      lastTimestamp = timestamp;
+
+      // Atualiza os cards de exercício na tela
+      document.querySelectorAll("[data-demo-host]").forEach(host => {
+        const key = host.dataset.demoKey;
+        const animType = host.dataset.demoAnim;
+        const ctrl = getDemoControl(key);
+
+        if (animPhases[key] === undefined) animPhases[key] = 0;
+        if (!ctrl.paused) {
+          const speed = ctrl.slow ? 0.16 : 0.36; // ciclos por segundo
+          animPhases[key] = (animPhases[key] + dt * speed) % 1;
+        }
+        host.innerHTML = buildFigureSVG(animType, animPhases[key]);
+      });
+
+      // Atualiza o boneco ampliado no modal se estiver aberto
+      if (activeModalContext) {
+        const key = activeModalContext.key;
+        const ctrl = getDemoControl(key);
+        if (animPhases[key] === undefined) animPhases[key] = 0;
+        if (!ctrl.paused) {
+          const speed = ctrl.slow ? 0.16 : 0.36;
+          animPhases[key] = (animPhases[key] + dt * speed) % 1;
+        }
+        modalSvgHost.innerHTML = buildFigureSVG(activeModalContext.anim, animPhases[key]);
+      }
+
+      requestAnimationFrame(animationLoop);
+    }
+
+    function saveState(showFeedback = true) {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+        if (showFeedback) {
+          const toast = document.getElementById("saveToast");
+          if (toast) {
+            toast.classList.remove("opacity-0");
+            toast.classList.add("opacity-100");
+            clearTimeout(toastTimeout);
+            toastTimeout = setTimeout(() => {
+              toast.classList.remove("opacity-100");
+              toast.classList.add("opacity-0");
+            }, 1800);
+          }
+        }
+      } catch (err) {
+        console.warn("Não foi possível salvar no localStorage:", err);
+      }
+    }
+
+    // =========================================================================
+    // REFERÊNCIAS DO DOM E FUNÇÕES DE RENDERIZAÇÃO
+    // =========================================================================
+    const daysBar = document.getElementById("daysBar");
+    const workoutContent = document.getElementById("workoutContent");
+    const cycleLabelText = document.getElementById("cycleLabelText");
+    const levelSelect = document.getElementById("levelSelect");
+    const progressFill = document.getElementById("progressFill");
+    const progressText = document.getElementById("progressText");
+    const progressPercent = document.getElementById("progressPercent");
+    const weekSummaryBadge = document.getElementById("weekSummaryBadge");
+    const dietChecklistContainer = document.getElementById("dietChecklistContainer");
+
+    levelSelect.value = state.level || "adaptacao";
+
+    function getCheckKey(cycle, day, idx) {
+      return `c${cycle}_${day}_${idx}`;
+    }
+
+    function isDayComplete(cycle, day) {
+      const items = WEEKLY_PLANS[cycle][day].itens;
+      return items.every((_, idx) => Boolean(state.completed[getCheckKey(cycle, day, idx)]));
+    }
+
+    function renderDaysBar() {
+      const activeCycle = state.cycleIndex % WEEKLY_PLANS.length;
+      daysBar.innerHTML = "";
+
+      let completedDaysCount = 0;
+
+      DAYS.forEach(day => {
+        const done = isDayComplete(activeCycle, day);
+        if (done) completedDaysCount++;
+
+        const isSelected = day === state.selectedDay;
+        const btn = document.createElement("button");
+        btn.type = "button";
+
+        // Estilo responsivo para caber bem no mobile
+        let baseClasses = "py-2.5 px-1 sm:px-2 rounded-xl text-xs sm:text-sm font-bold border transition flex flex-col sm:flex-row items-center justify-center gap-1 cursor-pointer ";
+        if (isSelected) {
+          baseClasses += "bg-cyan-400 text-slate-950 border-cyan-300 shadow-md shadow-cyan-500/20";
+        } else if (done) {
+          baseClasses += "bg-emerald-500/15 text-emerald-300 border-emerald-500/40 hover:bg-emerald-500/25";
+        } else {
+          baseClasses += "bg-navy-800 text-slate-300 border-slate-700 hover:border-cyan-500/50 hover:text-white";
+        }
+
+        btn.className = baseClasses;
+        const shortDay = day.slice(0, 3);
+        btn.innerHTML = `
+          <span class="sm:hidden">${shortDay}</span>
+          <span class="hidden sm:inline">${day}</span>
+          ${done ? '<span class="text-[11px] leading-none font-extrabold">✓</span>' : ''}
+        `;
+
+        btn.onclick = () => {
+          state.selectedDay = day;
+          saveState(false);
+          renderDaysBar();
+          renderWorkout();
+          updateAIContextLabels();
+        };
+
+        daysBar.appendChild(btn);
+      });
+
+      weekSummaryBadge.textContent = `${completedDaysCount}/5 dias completos`;
+    }
+
+    function renderWorkout() {
+      const activeCycle = state.cycleIndex % WEEKLY_PLANS.length;
+      const plan = WEEKLY_PLANS[activeCycle][state.selectedDay];
+      const preset = LEVEL_PRESETS[state.level] || LEVEL_PRESETS.adaptacao;
+
+      cycleLabelText.textContent = `Ciclo ${activeCycle + 1} • ${preset.shortLabel}`;
+
+      let doneCount = 0;
+      plan.itens.forEach((_, idx) => {
+        if (state.completed[getCheckKey(activeCycle, state.selectedDay, idx)]) doneCount++;
+      });
+
+      const total = plan.itens.length;
+      const pct = Math.round((doneCount / total) * 100);
+      progressFill.style.width = `${pct}%`;
+      progressPercent.textContent = `${pct}%`;
+      progressText.textContent = `${doneCount} de ${total} exercícios concluídos em ${state.selectedDay}`;
+
+      workoutContent.innerHTML = `
+        <div class="mb-4">
+          <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold bg-cyan-500/15 text-cyan-300 border border-cyan-400/25">
+            <i data-lucide="target" class="w-3.5 h-3.5"></i>
+            ${state.selectedDay} • ${plan.foco}
+          </span>
+        </div>
+        <div class="space-y-4">
+          ${plan.itens.map((ex, idx) => {
+            const key = getCheckKey(activeCycle, state.selectedDay, idx);
+            const checked = Boolean(state.completed[key]);
+            const meta = preset[ex.tipo] || preset.reps;
+            const ctrl = getDemoControl(key);
+            const phaseNow = animPhases[key] || 0;
+
+            return `
+              <div class="rounded-2xl border transition overflow-hidden ${
+                checked
+                  ? "bg-emerald-950/20 border-emerald-500/40"
+                  : "bg-navy-800/85 border-slate-700/80 hover:border-cyan-500/45"
+              }">
+                <!-- Cabeçalho + Checkbox de Conclusão -->
+                <label class="group flex items-start gap-3.5 p-4 pb-3 cursor-pointer select-none">
+                  <input
+                    type="checkbox"
+                    data-key="${key}"
+                    ${checked ? "checked" : ""}
+                    class="mt-1 w-5 h-5 rounded-md accent-emerald-400 cursor-pointer shrink-0"
+                  />
+                  <div class="flex-1 min-w-0">
+                    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-1.5 mb-1.5">
+                      <span class="text-sm sm:text-base font-bold transition ${
+                        checked ? "line-through text-slate-400" : "text-white group-hover:text-cyan-200"
+                      }">
+                        ${ex.nome}
+                      </span>
+                      <span class="inline-flex items-center self-start sm:self-center px-2.5 py-0.5 rounded-full text-xs font-bold bg-emerald-500/15 text-emerald-300 border border-emerald-500/25 shrink-0">
+                        ${meta}
+                      </span>
+                    </div>
+                    <p class="text-xs sm:text-sm text-slate-300 leading-relaxed">
+                      ${ex.dica} <span class="text-cyan-300/90 font-medium">(${preset.extraTip})</span>
+                    </p>
+                  </div>
+                </label>
+
+                <!-- Palco Interativo do Boneco Demonstrativo -->
+                <div class="px-4 pb-4">
+                  <div class="bg-[#0b0f17]/90 border border-slate-800 rounded-xl p-3 flex flex-col sm:flex-row items-center gap-3">
+                    <!-- SVG Articulado -->
+                    <div
+                      data-demo-host="true"
+                      data-demo-key="${key}"
+                      data-demo-anim="${ex.anim}"
+                      class="svg-stage w-full sm:w-56 h-36 rounded-xl border border-slate-800/90 p-1.5 shrink-0 flex items-center justify-center"
+                    >
+                      ${buildFigureSVG(ex.anim, phaseNow)}
+                    </div>
+
+                    <!-- Legenda e Botões de Controle -->
+                    <div class="flex-1 w-full flex flex-col justify-between gap-2.5">
+                      <div class="bg-slate-900/90 border border-slate-800/80 rounded-lg px-3 py-2">
+                        <span class="block text-[11px] font-bold uppercase tracking-wider text-emerald-400 mb-0.5">
+                          Como executar:
+                        </span>
+                        <p class="text-xs text-slate-200 leading-snug">
+                          ${ex.cue}
+                        </p>
+                      </div>
+
+                      <div class="flex flex-wrap items-center gap-1.5">
+                        <button
+                          type="button"
+                          data-action="toggle-pause"
+                          data-demo-key="${key}"
+                          class="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg text-xs font-bold bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700 transition cursor-pointer"
+                        >
+                          <i data-lucide="${ctrl.paused ? "play" : "pause"}" class="w-3.5 h-3.5 text-cyan-400"></i>
+                          <span>${ctrl.paused ? "Continuar" : "Pausar"}</span>
+                        </button>
+
+                        <button
+                          type="button"
+                          data-action="toggle-slow"
+                          data-demo-key="${key}"
+                          class="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg text-xs font-bold border transition cursor-pointer ${
+                            ctrl.slow
+                              ? "bg-cyan-500/20 text-cyan-300 border-cyan-400/50"
+                              : "bg-slate-800 hover:bg-slate-700 text-slate-200 border-slate-700"
+                          }"
+                        >
+                          <i data-lucide="gauge" class="w-3.5 h-3.5 text-emerald-400"></i>
+                          <span>${ctrl.slow ? "Câmera Lenta" : "Normal"}</span>
+                        </button>
+
+                        <button
+                          type="button"
+                          data-action="expand-demo"
+                          data-demo-key="${key}"
+                          data-ex-idx="${idx}"
+                          class="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg text-xs font-bold bg-emerald-500/15 hover:bg-emerald-500/25 text-emerald-300 border border-emerald-500/35 transition cursor-pointer ml-auto sm:ml-0"
+                        >
+                          <i data-lucide="maximize-2" class="w-3.5 h-3.5"></i>
+                          <span>Ver boneco maior</span>
+                        </button>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            `;
+          }).join("")}
+        </div>
+      `;
+
+      // Eventos dos checkboxes de treino
+      workoutContent.querySelectorAll('input[type="checkbox"]').forEach(cb => {
+        cb.onchange = () => {
+          state.completed[cb.dataset.key] = cb.checked;
+          saveState(true);
+          renderDaysBar();
+          renderWorkout();
+        };
+      });
+
+      // Eventos dos botões do boneco (Pausar, Câmera Lenta, Ver maior)
+      workoutContent.querySelectorAll('[data-action="toggle-pause"]').forEach(btn => {
+        btn.onclick = () => {
+          const ctrl = getDemoControl(btn.dataset.demoKey);
+          ctrl.paused = !ctrl.paused;
+          renderWorkout();
+        };
+      });
+
+      workoutContent.querySelectorAll('[data-action="toggle-slow"]').forEach(btn => {
+        btn.onclick = () => {
+          const ctrl = getDemoControl(btn.dataset.demoKey);
+          ctrl.slow = !ctrl.slow;
+          renderWorkout();
+        };
+      });
+
+      workoutContent.querySelectorAll('[data-action="expand-demo"]').forEach(btn => {
+        btn.onclick = () => {
+          const idx = Number(btn.dataset.exIdx);
+          const ex = plan.itens[idx];
+          if (ex) openDemoModal(ex, btn.dataset.demoKey);
+        };
+      });
+
+      if (window.lucide) lucide.createIcons();
+    }
+
+    function renderDietChecklist() {
+      dietChecklistContainer.innerHTML = DIET_CHECKLIST_ITEMS.map(item => {
+        const checked = Boolean(state.dietChecklist[item.id]);
+        return `
+          <label class="flex items-start gap-3 p-3.5 rounded-xl border transition cursor-pointer select-none ${
+            checked
+              ? "bg-emerald-950/30 border-emerald-500/45"
+              : "bg-navy-800/80 border-slate-700/80 hover:border-emerald-500/40"
+          }">
+            <input
+              type="checkbox"
+              data-diet-id="${item.id}"
+              ${checked ? "checked" : ""}
+              class="mt-0.5 w-5 h-5 rounded-md accent-emerald-400 cursor-pointer shrink-0"
+            />
+            <div>
+              <div class="text-sm font-bold ${checked ? "line-through text-slate-400" : "text-white"}">
+                ${item.label}
+              </div>
+              <div class="text-xs text-slate-400 mt-0.5">${item.sub}</div>
+            </div>
+          </label>
+        `;
+      }).join("");
+
+      dietChecklistContainer.querySelectorAll('input[type="checkbox"]').forEach(cb => {
+        cb.onchange = () => {
+          state.dietChecklist[cb.dataset.dietId] = cb.checked;
+          saveState(true);
+          renderDietChecklist();
+        };
+      });
+    }
+
+    function updateAIContextLabels() {
+      const preset = LEVEL_PRESETS[state.level] || LEVEL_PRESETS.adaptacao;
+      const aiLevelTag = document.getElementById("aiLevelTag");
+      const aiWelcomeLevel = document.getElementById("aiWelcomeLevel");
+      const aiWelcomeDay = document.getElementById("aiWelcomeDay");
+
+      if (aiLevelTag) aiLevelTag.textContent = `Nível: ${preset.shortLabel}`;
+      if (aiWelcomeLevel) aiWelcomeLevel.textContent = preset.label;
+      if (aiWelcomeDay) aiWelcomeDay.textContent = state.selectedDay;
+    }
+
+    // =========================================================================
+    // EVENTOS GERAIS (NÍVEL, CICLO, RESET E ABAS)
+    // =========================================================================
+    levelSelect.onchange = () => {
+      state.level = levelSelect.value;
+      saveState(true);
+      renderWorkout();
+      updateAIContextLabels();
+    };
+
+    document.getElementById("cycleBtn").onclick = () => {
+      state.cycleIndex = (state.cycleIndex + 1) % WEEKLY_PLANS.length;
+      saveState(true);
+      renderDaysBar();
+      renderWorkout();
+    };
+
+    document.getElementById("resetProgressBtn").onclick = () => {
+      const activeCycle = state.cycleIndex % WEEKLY_PLANS.length;
+      DAYS.forEach(day => {
+        WEEKLY_PLANS[activeCycle][day].itens.forEach((_, idx) => {
+          delete state.completed[getCheckKey(activeCycle, day, idx)];
+        });
+      });
+      saveState(true);
+      renderDaysBar();
+      renderWorkout();
+    };
+
+    document.getElementById("resetDietBtn").onclick = () => {
+      state.dietChecklist = {};
+      saveState(true);
+      renderDietChecklist();
+    };
+
+    // Alternância de Abas
+    document.querySelectorAll(".tab-btn").forEach(btn => {
+      btn.onclick = () => {
+        document.querySelectorAll(".tab-btn").forEach(b => {
+          b.classList.remove("active", "bg-cyan-400", "text-slate-950", "shadow", "font-bold");
+          b.classList.add("text-slate-300", "hover:text-white", "hover:bg-navy-800", "font-semibold");
+        });
+        btn.classList.add("active", "bg-cyan-400", "text-slate-950", "shadow", "font-bold");
+        btn.classList.remove("text-slate-300", "hover:text-white", "hover:bg-navy-800", "font-semibold");
+
+        const targetTab = btn.dataset.tab;
+        ["treino", "dieta", "ia"].forEach(tabName => {
+          document.getElementById(`tab-${tabName}`).classList.toggle("hidden", tabName !== targetTab);
+        });
+      };
+    });
+
+    // =========================================================================
+    // ASSISTENTE INTELIGENTE (IA DO TREINO & DIETA)
+    // =========================================================================
+    const chatBox = document.getElementById("chatBox");
+    const chatForm = document.getElementById("chatForm");
+    const chatInput = document.getElementById("chatInput");
+
+    function addMessage(text, sender) {
+      const bubble = document.createElement("div");
+      if (sender === "user") {
+        bubble.className = "bg-cyan-400 text-slate-950 font-semibold text-sm leading-relaxed p-3.5 rounded-2xl rounded-tr-sm max-w-[85%] self-end shadow";
+      } else {
+        bubble.className = "bg-navy-800 border border-slate-700/80 text-slate-200 text-sm leading-relaxed p-3.5 rounded-2xl rounded-tl-sm max-w-[90%] self-start";
+      }
+      bubble.textContent = text;
+      chatBox.appendChild(bubble);
+      chatBox.scrollTop = chatBox.scrollHeight;
+    }
+
+    function generateAIResponse(prompt) {
+      const q = prompt.toLowerCase();
+      const preset = LEVEL_PRESETS[state.level] || LEVEL_PRESETS.adaptacao;
+      const activeCycle = state.cycleIndex % WEEKLY_PLANS.length;
+      const todayPlan = WEEKLY_PLANS[activeCycle][state.selectedDay];
+
+      if (q.includes("dor") || q.includes("doeu") || q.includes("incomod") || q.includes("estalo")) {
+        return `No nível "${preset.label}", se o joelho doeu ou incomodou hoje (${state.selectedDay}): 1) Reduza a amplitude do movimento pela metade e faça mais devagar; 2) Troque exercícios em pé por elevação da perna estendida (SLR) ou elevação pélvica no chão, que têm compressão mínima na patela; 3) Pare imediatamente se houver dor aguda ou inchaço e converse com o médico ou fisioterapeuta.`;
+      }
+      if (q.includes("whey") || q.includes("estuf") || q.includes("proteina") || q.includes("proteína")) {
+        return `Para bariátricos, o Whey Protein é excelente porque entrega alta proteína em pouco volume. Para evitar estufamento: bata 1 scoop em apenas 120 a 150 ml de água ou leite desnatado, tome em goles lentos e longe das refeições principais. Se houver sensibilidade à lactose, o Whey Isolado ou Hidrolisado costuma cair bem mais leve.`;
+      }
+      if (q.includes("creatina")) {
+        return `Sim! A creatina monohidratada funciona por acúmulo muscular, então deve ser tomada todos os dias (inclusive sábado, domingo e dias sem treino), geralmente 3g a 5g conforme orientação profissional. Como o estômago bariátrico comporta pouco volume, dissolva em pouca água ou misture num shake/iogurte leve e mantenha a hidratação fracionada ao longo do dia.`;
+      }
+      if (q.includes("repet") || q.includes("semana") || q.includes("ciclo") || q.includes("divis")) {
+        return `A grade semanal foi montada para não repetir nenhum exercício de Segunda a Sexta: Segunda foca em quadríceps, Terça em glúteo médio e estabilidade lateral, Quarta em posterior e mobilidade, Quinta em cadeia posterior e core, e Sexta em panturrilha e resistência leve. Ao clicar em "Gerar Próximo Ciclo Semanal", o app alterna para o Ciclo ${(activeCycle === 0 ? 2 : 1)} com variações diferentes!`;
+      }
+      if (q.includes("dieta") || q.includes("comer") || q.includes("água") || q.includes("agua") || q.includes("bari")) {
+        return `Na rotina bariátrica do seu pai: priorize sempre a proteína primeiro no prato (ovos, frango desfiado, peixe, carne magra), mastigue muito bem em porções pequenas e evite líquidos 30 minutos antes e depois das refeições para não dilatar o estômago nem atrapalhar a digestão.`;
+      }
+
+      return `Seu pai está configurado no nível "${preset.label}" (${preset.reps}) e hoje (${state.selectedDay}) o foco é "${todayPlan.foco}". Se quiser, me pergunte como adaptar algum exercício específico desse dia, como encaixar o Whey Protein e a Creatina ou o que fazer se sentir desconforto no joelho.`;
+    }
+
+    function handleUserQuestion(questionText) {
+      const clean = questionText.trim();
+      if (!clean) return;
+      addMessage(clean, "user");
+      setTimeout(() => {
+        addMessage(generateAIResponse(clean), "ai");
+      }, 220);
+    }
+
+    chatForm.onsubmit = (e) => {
+      e.preventDefault();
+      const text = chatInput.value;
+      chatInput.value = "";
+      handleUserQuestion(text);
+    };
+
+    document.querySelectorAll(".quick-q").forEach(btn => {
+      btn.onclick = () => {
+        handleUserQuestion(btn.dataset.q);
+      };
+    });
+
+    // =========================================================================
+    // INICIALIZAÇÃO
+    // =========================================================================
+    renderDaysBar();
+    renderWorkout();
+    renderDietChecklist();
+    updateAIContextLabels();
+    if (window.lucide) lucide.createIcons();
+    requestAnimationFrame(animationLoop);
+  </script>
+</body>
+</html>
